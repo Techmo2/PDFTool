@@ -1,0 +1,21 @@
+[project]
+name = "pdftool"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "paddleocr==3.7.0",
+    "paddlex[ocr]>=3.7,<3.8",
+    "paddlepaddle-gpu>=3.0,<4",
+    "pymupdf>=1.24",
+    "snakeviz==2.2.2",
+]
+
+# paddlepaddle-gpu wheels are published from Paddle's own index, not PyPI.
+# cu126 wheels run fine under your CUDA 13.x driver via backward compatibility.
+[[tool.uv.index]]
+name = "paddle"
+url = "https://www.paddlepaddle.org.cn/packages/stable/cu126/"
+explicit = true
+
+[tool.uv.sources]
+paddlepaddle-gpu = { index = "paddle" }
